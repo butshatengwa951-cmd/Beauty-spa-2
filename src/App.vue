@@ -257,7 +257,7 @@ function changeReview(direction: number) {
 function toggleTheme() {
   isDark.value = !isDark.value
   localStorage.setItem('soma-theme', isDark.value ? 'dark' : 'light')
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#17131f' : '#f5eff4')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#211519' : '#f8f1eb')
 }
 
 function closeMenu() {
@@ -394,7 +394,7 @@ async function handlePaymentReturn() {
 onMounted(() => {
   const savedTheme = localStorage.getItem('soma-theme')
   isDark.value = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#17131f' : '#f5eff4')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#211519' : '#f8f1eb')
   void handlePaymentReturn()
 })
 </script>
