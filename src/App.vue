@@ -385,10 +385,7 @@ async function handlePaymentReturn() {
 }
 
 onMounted(() => {
-  const savedTheme = localStorage.getItem('soma-theme-v2')
-  isDark.value = savedTheme ? savedTheme === 'dark' : true
-
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#06171d' : '#e9e7dc')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#0b151a')
 
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver((entries, observer) => {
