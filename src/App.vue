@@ -257,7 +257,7 @@ function changeReview(direction: number) {
 function toggleTheme() {
   isDark.value = !isDark.value
   localStorage.setItem('soma-theme', isDark.value ? 'dark' : 'light')
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#211519' : '#f8f1eb')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#1d2923' : '#e9e7dc')
 }
 
 function closeMenu() {
@@ -394,7 +394,23 @@ async function handlePaymentReturn() {
 onMounted(() => {
   const savedTheme = localStorage.getItem('soma-theme')
   isDark.value = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#211519' : '#f8f1eb')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#1d2923' : '#e9e7dc')
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' })
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element, index) => {
+      element.style.setProperty('--reveal-delay', `${(index % 4) * 90}ms`)
+      revealObserver.observe(element)
+    })
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach((element) => element.classList.add('is-visible'))
+  }
   void handlePaymentReturn()
 })
 </script>
@@ -402,188 +418,189 @@ onMounted(() => {
 <template>
   <div class="site-shell" :class="{ 'theme-dark': isDark }">
     <div class="announcement-bar">
-      <div class="announcement-track">
-        <span>TAKE A BREATH.</span><b>✳</b><span>STAY A LITTLE LONGER.</span><b>✳</b>
-        <span>TAKE A BREATH.</span><b>✳</b><span>STAY A LITTLE LONGER.</span><b>✳</b>
-      </div>
+      <span class="announcement-mark">✳</span>
+      <span>SKIN, BODY & A SLOWER WAY OF LIVING</span>
+      <span class="announcement-mark">✳</span>
+      <span>TAKE THE LONG WAY BACK TO YOURSELF</span>
     </div>
 
     <header class="site-header">
-      <a class="brand-lockup" href="#top" aria-label="SOMA Beauty Spa home" @click="closeMenu">
-        <span class="brand-name">SŌMA<span>°</span></span>
-        <span class="brand-caption">BEAUTY SPA / A PLACE TO RETURN TO YOU</span>
+      <a class="brand-lockup" href="#top" aria-label="SŌMA Beauty Spa home" @click="closeMenu">
+        <span class="brand-name">SŌMA<span>®</span></span>
+        <span class="brand-caption">A NATURAL STATE OF BEING</span>
       </a>
       <button class="mobile-menu-button" type="button" :aria-expanded="menuOpen" aria-label="Toggle navigation" @click="menuOpen = !menuOpen">
         <X v-if="menuOpen" :size="22" />
         <Menu v-else :size="22" />
       </button>
       <nav class="main-nav" :class="{ 'nav-open': menuOpen }" aria-label="Main navigation">
+        <a href="#the-spa" @click="closeMenu">OUR APPROACH</a>
         <a href="#treatments" @click="closeMenu">TREATMENTS</a>
-        <a href="#the-spa" @click="closeMenu">THE SPA</a>
         <a href="#spa-days" @click="closeMenu">SPA DAYS</a>
-        <a href="#contact" @click="closeMenu">FIND YOUR CALM</a>
-        <button class="theme-toggle" type="button" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" :aria-pressed="isDark" @click="toggleTheme"><Sun v-if="isDark" :size="15" /><Moon v-else :size="15" /><span>{{ isDark ? 'LIGHT' : 'DARK' }}</span></button>
-        <a class="nav-book-link" href="#book" @click="closeMenu">BOOK A VISIT <ArrowUpRight :size="15" /></a>
+        <button class="theme-toggle" type="button" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" :aria-pressed="isDark" @click="toggleTheme"><Sun v-if="isDark" :size="15" /><Moon v-else :size="15" /><span>{{ isDark ? 'DAY' : 'NIGHT' }}</span></button>
+        <a class="nav-book-link" href="#book" @click="closeMenu">BOOK A MOMENT <ArrowUpRight :size="15" /></a>
       </nav>
     </header>
 
     <main id="top">
       <section class="hero-section">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> A BEAUTY SPA FOR THE SENSES</div>
-          <h1>Come back<br />to <em>yourself.</em></h1>
-          <p class="hero-description">A sanctuary for skin, body and mind. Step away from the everyday and into a slower, softer kind of beautiful.</p>
-          <div class="hero-actions">
-            <a href="#treatments" class="button button-dark">EXPLORE TREATMENTS <ArrowUpRight :size="17" /></a>
-            <span class="hero-side-note">SLOW DOWN.<br />LET GO. FEEL GOOD.</span>
-          </div>
-          <div class="hero-handwritten">this moment<br />is yours <span>✳</span></div>
+        <div class="hero-landscape" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90" alt="" />
+          <div class="hero-landscape-wash"></div>
         </div>
 
-        <div class="hero-art">
-          <div class="hero-image-main">
-            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=90" alt="Peaceful spa setting with water and warm natural light" />
-            <div class="image-caption">01 / YOUR PAUSE STARTS HERE</div>
+        <div class="bird-flight bird-flight-one" aria-hidden="true">
+          <svg viewBox="0 0 230 90" role="presentation">
+            <path d="M4 34 C16 18 29 18 42 34 C54 19 69 18 83 31" />
+            <path d="M91 19 C103 7 115 7 127 19 C139 5 155 5 169 17" />
+            <path d="M163 48 C173 36 184 36 195 48 C205 36 216 36 227 46" />
+          </svg>
+        </div>
+        <div class="bird-flight bird-flight-two" aria-hidden="true">
+          <svg viewBox="0 0 230 90" role="presentation">
+            <path d="M4 34 C16 18 29 18 42 34 C54 19 69 18 83 31" />
+            <path d="M91 19 C103 7 115 7 127 19 C139 5 155 5 169 17" />
+            <path d="M163 48 C173 36 184 36 195 48 C205 36 216 36 227 46" />
+          </svg>
+        </div>
+
+        <div class="hero-inner">
+          <div class="hero-copy" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-line"></span> BEAUTY, IN ITS NATURAL ELEMENT</p>
+            <h1>Come back<br />to <em>your nature.</em></h1>
+            <p class="hero-description">A slower kind of self-care, shaped by the quiet beauty of the natural world. Thoughtful treatments for skin, body and the space between.</p>
+            <div class="hero-actions">
+              <a href="#treatments" class="button button-dark">FIND YOUR RITUAL <ArrowUpRight :size="17" /></a>
+              <a href="#the-spa" class="text-link hero-text-link">GET TO KNOW SŌMA <span>↓</span></a>
+            </div>
+            <div class="hero-note"><span class="hero-note-icon">✳</span><span>MAKE ROOM FOR<br /><em>being.</em></span></div>
           </div>
-          <div class="hero-image-small">
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=700&q=85" alt="Relaxing facial spa treatment" />
+
+          <div class="hero-visual" data-reveal>
+            <div class="hero-image-frame">
+              <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=90" alt="Quiet spa retreat with water and warm natural light" />
+              <div class="hero-image-shade"></div>
+              <div class="hero-image-caption"><span>01 / THE ART OF SLOWING DOWN</span><span>↗</span></div>
+            </div>
+            <div class="hero-detail-card">
+              <span class="hero-detail-symbol">✳</span>
+              <div><span>AN INVITATION TO PAUSE</span><strong>Stay a little<br /><em>closer to calm.</em></strong></div>
+            </div>
+            <div class="hero-coordinate">A PLACE TO RETURN TO YOU · SŌMA</div>
           </div>
-          <div class="hero-sticker"><span>REST IS<br />A FORM OF<br /><em>RITUAL.</em></span><Sparkles :size="18" /></div>
-          <div class="hero-orbit">SKIN / BODY / MIND / BALANCE</div>
-          <span class="hero-art-index">A MOMENT TO EXHALE ↘</span>
         </div>
 
         <div class="hero-bottomline">
-          <span>FACIALS / MASSAGE / BODY / BEAUTY</span>
-          <span>YOUR WELLBEING, WITHOUT THE RUSH</span>
-          <span>SCROLL TO UNWIND ↘</span>
+          <span>FACIALS · MASSAGE · BODY · BEAUTY</span>
+          <span class="hero-bottom-center">ROOTED IN CARE. OPEN TO POSSIBILITY.</span>
+          <a href="#the-spa">SCROLL SLOWLY ↓</a>
         </div>
       </section>
 
-      <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track">
-          <span>MAKE SPACE FOR STILLNESS.</span><b>✳</b><span>MAKE SPACE FOR STILLNESS.</span><b>✳</b>
-          <span>MAKE SPACE FOR STILLNESS.</span><b>✳</b><span>MAKE SPACE FOR STILLNESS.</span><b>✳</b>
-        </div>
-      </div>
-
-      <section id="the-spa" class="manifesto-section section-pad">
-        <div class="section-kicker"><span>01 / THE SOMA PHILOSOPHY</span><span>WELLBEING IS NOT A LUXURY. IT'S A RETURN.</span></div>
-        <div class="manifesto-grid">
-          <div class="manifesto-heading">
-            <span class="scribble-star">✳</span>
-            <h2>An exhale<br /><em>for the senses.</em></h2>
+      <section id="the-spa" class="intro-section section-pad">
+        <div class="section-index" data-reveal><span>01</span><i></i><span>OUR APPROACH</span></div>
+        <div class="intro-grid">
+          <div class="intro-heading" data-reveal>
+            <p class="section-overline">A LITTLE LESS NOISE. A LITTLE MORE YOU.</p>
+            <h2>Wellness is<br />a <em>way of</em><br /><em>returning.</em></h2>
+            <span class="intro-flower" aria-hidden="true">✳</span>
           </div>
-          <div class="manifesto-copy">
-            <p class="manifesto-lead">Think of SOMA as your permission slip to pause.</p>
-            <p>We bring together considered beauty treatments and restorative spa rituals in one welcoming space. From skin-loving facials to deeply relaxing massages, every visit is an invitation to slow down, settle in and leave feeling renewed.</p>
+          <div class="intro-copy" data-reveal>
+            <p class="intro-lead">The natural world never hurries, and somehow, everything gets done.</p>
+            <p>At SŌMA, we borrow a little of that wisdom. We make space for considered beauty treatments, restorative rituals and moments that ask nothing of you except to be here.</p>
+            <p>Come as you are. Let the day soften around you. Leave with a little more room to breathe.</p>
             <a href="#book" class="text-link">MAKE TIME FOR YOURSELF <ArrowUpRight :size="16" /></a>
+            <div class="intro-signature">SŌMA <span>—</span> A NATURAL STATE OF BEING</div>
           </div>
         </div>
-        <div class="manifesto-stamp"><span>PAUSE.<br />BREATHE.<br />RESTORE.</span><b>✳</b></div>
       </section>
 
       <section id="treatments" class="treatments-section section-pad">
-        <div class="section-kicker"><span>02 / THE TREATMENT MENU</span><span>CARE, WITH ROOM TO BREATHE.</span></div>
-        <div class="treatments-heading-row">
-          <div>
-            <h2>Find your<br /><em>way to unwind.</em></h2>
-            <p>From targeted skin treatments to head-to-toe relaxation.</p>
-          </div>
-          <div class="treatments-aside">A LITTLE UNSURE?<br /><a href="#book">TELL US WHAT YOU NEED ↗</a></div>
+        <div class="treatment-topline">
+          <div class="section-index" data-reveal><span>02</span><i></i><span>THE RITUAL MENU</span></div>
+          <p data-reveal>GOOD THINGS TAKE<br />THEIR OWN TIME.</p>
         </div>
-        <div class="filter-row" aria-label="Filter spa treatments">
+        <div class="treatments-heading-row" data-reveal>
+          <div><p class="section-overline">MADE TO MEET YOU WHERE YOU ARE</p><h2>Find your<br /><em>kind of stillness.</em></h2></div>
+          <div class="treatments-aside"><span>01—06 / THE SŌMA EDIT</span><p>From skin-loving facials to slow, restorative bodywork. Choose what feels right for you today.</p></div>
+        </div>
+        <div class="filter-row" aria-label="Filter spa treatments" data-reveal>
           <button v-for="filter in filters" :key="filter" type="button" class="filter-button" :class="{ 'filter-active': activeFilter === filter }" :aria-pressed="activeFilter === filter" @click="activeFilter = filter">{{ filter }}</button>
         </div>
+
         <div class="service-grid">
-          <article v-for="(treatment, index) in filteredTreatments" :key="treatment.name" class="service-card">
+          <article v-for="(treatment, index) in filteredTreatments" :key="treatment.id" class="service-card" data-reveal>
             <div class="service-image">
               <img :src="treatment.image" :alt="treatment.name + ' spa treatment'" loading="lazy" />
+              <span class="service-index">0{{ index + 1 }}</span>
               <span v-if="treatment.note" class="service-tag">{{ treatment.note }}</span>
-              <span class="service-number">0{{ index + 1 }}</span>
+              <button class="service-quick-add" type="button" :aria-label="'Choose ' + treatment.name" @click="chooseTreatment(treatment.id)"><Plus :size="18" /></button>
             </div>
             <div class="service-info">
               <div class="service-topline"><span>{{ treatment.category }}</span><span>{{ treatment.duration }}</span></div>
-              <div class="service-title-line">
-                <h3>{{ treatment.name }}</h3>
-                <button class="service-add" type="button" :aria-label="'Enquire about ' + treatment.name" @click="chooseTreatment(treatment.id)"><Plus :size="18" /></button>
-              </div>
+              <div class="service-title-line"><h3>{{ treatment.name }}</h3><span class="service-price">{{ treatment.price }}</span></div>
               <p>{{ treatment.description }}</p>
-              <div class="service-bottomline"><span>{{ treatment.price }}</span><button type="button" @click="chooseTreatment(treatment.name)">ENQUIRE <ArrowUpRight :size="14" /></button></div>
+              <button class="service-book-link" type="button" @click="chooseTreatment(treatment.id)">CHOOSE THIS RITUAL <ArrowUpRight :size="14" /></button>
             </div>
           </article>
         </div>
-        <div class="service-footnote"><span>✳</span> SAMPLE MENU AND PRICING — FINAL TREATMENTS ARE CONFIRMED DURING CONSULTATION.</div>
+        <div class="service-footnote"><span>✳</span> TREATMENTS AND PRICES ARE A SAMPLE MENU — YOUR FINAL RITUAL IS CONFIRMED DURING CONSULTATION.</div>
       </section>
 
-      <section class="feature-section">
-        <div class="feature-visual">
-          <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1200&q=85" alt="A calm massage treatment room" loading="lazy" />
-          <div class="feature-image-note">LEAVE THE DAY<br />AT THE DOOR.</div>
-          <div class="feature-asterisk">✳</div>
-        </div>
-        <div class="feature-copy">
-          <div class="section-kicker"><span>03 / THE SOMA EXPERIENCE</span></div>
-          <span class="feature-small-title">A LITTLE MORE THAN A TREATMENT</span>
-          <h2>Arrive as you are.<br /><em>Leave restored.</em></h2>
-          <p>Soft light, thoughtful details and time that belongs to you. We believe the experience begins before your treatment and stays with you long after you leave.</p>
-          <div class="feature-perks">
-            <div><span>01</span><p>A warm welcome<br />and time to settle in.</p></div>
-            <div><span>02</span><p>Care chosen around<br />your needs.</p></div>
-            <div><span>03</span><p>A quieter mind<br />and a lighter step.</p></div>
+      <section class="interlude-section">
+        <div class="interlude-image">
+          <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=90" alt="Soft early morning light across a green landscape" loading="lazy" />
+          <div class="interlude-overlay"></div>
+          <div class="interlude-copy" data-reveal>
+            <p class="section-overline">03 / THE SŌMA FEELING</p>
+            <h2>Let the world<br />wait <em>a while.</em></h2>
+            <p>Soft light. A thoughtful touch. A little time that belongs entirely to you.</p>
+            <a href="#spa-days" class="button button-light">EXPLORE SPA DAYS <ArrowUpRight :size="17" /></a>
           </div>
-          <a href="#spa-days" class="button button-light">EXPLORE SPA DAYS <ArrowUpRight :size="17" /></a>
+          <div class="interlude-caption">A MOMENT OUTSIDE THE EVERYDAY <span>↗</span></div>
         </div>
       </section>
 
       <section id="spa-days" class="packages-section section-pad">
-        <div class="section-kicker"><span>04 / SPA DAYS & EXPERIENCES</span><span>MAKE A DAY OF IT.</span></div>
-        <div class="packages-heading">
-          <h2>Stay for<br /><em>the feeling.</em></h2>
-          <p>For the days when one treatment simply isn't enough. Settle into a longer escape, on your own or with someone you love.</p>
+        <div class="section-index" data-reveal><span>04</span><i></i><span>SPA DAYS & EXPERIENCES</span></div>
+        <div class="packages-heading" data-reveal>
+          <div><p class="section-overline">WHEN ONE HOUR ISN'T QUITE ENOUGH</p><h2>Let the day<br /><em>unfold slowly.</em></h2></div>
+          <p>For the days when you need more than a moment. Longer escapes, thoughtful combinations and time to simply be.</p>
         </div>
         <div class="package-grid">
-          <article v-for="pack in packages" :key="pack.id" class="package-card" :class="'package-' + pack.tone">
+          <article v-for="pack in packages" :key="pack.id" class="package-card" :class="'package-' + pack.tone" data-reveal>
             <div class="package-image"><img :src="pack.image" :alt="pack.name + ' spa day experience'" loading="lazy" /><span>{{ pack.number }}</span></div>
             <div class="package-info">
               <div class="package-meta"><span>{{ pack.duration }}</span><span>{{ pack.price }}</span></div>
               <h3>{{ pack.name }}</h3>
               <p>{{ pack.description }}</p>
-              <button type="button" @click="chooseTreatment(pack.id)">ENQUIRE ABOUT THIS DAY <ArrowUpRight :size="14" /></button>
+              <button type="button" @click="chooseTreatment(pack.id)">EXPLORE THIS ESCAPE <ArrowUpRight :size="14" /></button>
             </div>
           </article>
         </div>
         <p class="package-note">PACKAGE NAMES, INCLUSIONS AND PRICES ARE PLACEHOLDERS TO BE PERSONALISED FOR THE SPA.</p>
       </section>
 
-      <section class="ritual-steps section-pad">
-        <div class="section-kicker"><span>05 / YOUR VISIT, UNRUSHED</span><span>THREE LITTLE STEPS TO A RESET.</span></div>
-        <h2>Let the outside<br /><em>world wait.</em></h2>
-        <div class="steps-grid">
-          <div class="step-card"><span class="step-number">01 / ARRIVE</span><div class="step-symbol">↘</div><h3>Settle in.</h3><p>Arrive a little early, take a breath and let us know what you need from your visit.</p></div>
-          <div class="step-card"><span class="step-number">02 / UNWIND</span><div class="step-symbol">✳</div><h3>Let go for a while.</h3><p>Your therapist guides you through a considered treatment at a pace that feels right.</p></div>
-          <div class="step-card"><span class="step-number">03 / RESTORE</span><div class="step-symbol">♡</div><h3>Take the calm with you.</h3><p>Ease back into the day with a little more space, softness and energy.</p></div>
+      <section class="ritual-section section-pad">
+        <div class="section-index" data-reveal><span>05</span><i></i><span>YOUR VISIT, IN ITS OWN TIME</span></div>
+        <div class="ritual-heading" data-reveal><p class="section-overline">THERE IS NO NEED TO RUSH HERE</p><h2>Arrive. <em>Unwind.</em><br />Return to yourself.</h2></div>
+        <div class="ritual-list">
+          <article class="ritual-step" data-reveal><span>01 / ARRIVE</span><h3>Leave the outside at the door.</h3><p>Arrive a little early, settle in and let us know what you need from your visit.</p><span class="ritual-symbol">↘</span></article>
+          <article class="ritual-step" data-reveal><span>02 / RECEIVE</span><h3>Let care find its rhythm.</h3><p>Your therapist guides you through a considered treatment at a pace that feels right.</p><span class="ritual-symbol">✳</span></article>
+          <article class="ritual-step" data-reveal><span>03 / RESTORE</span><h3>Take the quiet with you.</h3><p>Ease back into the day with a little more space, softness and energy.</p><span class="ritual-symbol">♡</span></article>
         </div>
       </section>
 
       <section id="love-notes" class="love-section section-pad">
-        <div class="section-kicker"><span>06 / KIND WORDS</span><span>THE FEELING SPEAKS FOR ITSELF.</span></div>
+        <div class="section-index" data-reveal><span>06</span><i></i><span>GUEST NOTES</span></div>
         <div class="love-layout">
-          <div class="love-intro">
-            <span class="quote-mark">“</span>
-            <h2>Notes from<br /><em>the quiet.</em></h2>
-            <p>A few words about what it feels like to take time for yourself.</p>
-          </div>
-          <div class="review-panel">
+          <div class="love-intro" data-reveal><span class="quote-mark">“</span><p class="section-overline">A FEW WORDS FROM THE QUIET</p><h2>How it feels<br /><em>to exhale.</em></h2><p>Little reminders of what happens when we give ourselves time.</p></div>
+          <div class="review-panel" data-reveal>
             <div class="review-stars" aria-label="Five decorative stars">★★★★★</div>
             <blockquote>“{{ reviews[activeReview].quote }}”</blockquote>
             <div class="review-byline">
               <div><strong>{{ reviews[activeReview].name }}</strong><span>{{ reviews[activeReview].detail }}</span></div>
-              <div class="review-controls">
-                <button type="button" aria-label="Previous review" @click="changeReview(-1)">←</button>
-                <span>0{{ activeReview + 1 }} / 0{{ reviews.length }}</span>
-                <button type="button" aria-label="Next review" @click="changeReview(1)">→</button>
-              </div>
+              <div class="review-controls"><button type="button" aria-label="Previous review" @click="changeReview(-1)">←</button><span>0{{ activeReview + 1 }} / 0{{ reviews.length }}</span><button type="button" aria-label="Next review" @click="changeReview(1)">→</button></div>
             </div>
             <p class="review-demo-note">PLACEHOLDER TESTIMONIALS — REPLACE WITH VERIFIED GUEST REVIEWS BEFORE LAUNCH.</p>
           </div>
@@ -591,75 +608,52 @@ onMounted(() => {
       </section>
 
       <section id="book" class="booking-section section-pad">
-        <div class="booking-heading">
-          <div class="section-kicker"><span>07 / YOUR TIME</span><span>YOUR LITTLE ESCAPE STARTS HERE.</span></div>
-          <h2>Make space<br /><em>for yourself.</em></h2>
+        <div class="booking-heading" data-reveal>
+          <div class="section-index"><span>07</span><i></i><span>YOUR TIME, YOUR WAY</span></div>
+          <p class="section-overline">A LITTLE SPACE JUST FOR YOU</p>
+          <h2>Your next pause<br /><em>starts here.</em></h2>
           <p>Tell us what you're looking for and when you'd like to visit. We'll use your enquiry to start planning your spa experience.</p>
-          <div class="booking-doodle">A MOMENT OF<br />CALM LOOKS GOOD ON YOU <span>✳</span></div>
+          <div class="booking-aside"><span>✳</span><p>GOOD THINGS<br /><em>grow slowly.</em></p></div>
+          <div class="booking-contact-note">A MOMENT OF CALM LOOKS GOOD ON YOU.</div>
         </div>
-        <form class="booking-form" @submit.prevent="startCheckout">
-          <div class="form-topline"><span>PLAN YOUR SPA VISIT</span><span>BOOKING / PAYMENT</span></div>
-          <label class="field-label" for="guest-name">YOUR NAME</label>
-          <input id="guest-name" v-model="guestName" type="text" placeholder="How should we address you?" autocomplete="name" minlength="2" maxlength="100" required />
-          <label class="field-label" for="guest-email">YOUR EMAIL</label>
-          <input id="guest-email" v-model="guestEmail" type="email" placeholder="Where can we reach you?" autocomplete="email" maxlength="254" required />
-          <label class="field-label" for="treatment-choice">WHAT WOULD YOU LIKE TO EXPERIENCE?</label>
-          <select id="treatment-choice" v-model="selectedTreatment" required @change="updateAvailableTime(); formError = ''">
-            <optgroup label="Treatments">
-              <option v-for="treatment in treatments" :key="treatment.id" :value="treatment.id">{{ treatment.name }} — {{ treatment.price }}</option>
-            </optgroup>
-            <optgroup label="Spa packages">
-              <option v-for="pack in packages" :key="pack.id" :value="pack.id">{{ pack.name }} — {{ pack.price }}</option>
-            </optgroup>
-          </select>
-          <div class="form-split">
-            <div><label class="field-label" for="booking-date">PREFERRED DATE</label><input id="booking-date" v-model="preferredDate" type="date" required :min="new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' })" /></div>
-            <div><label class="field-label" for="booking-time">PREFERRED TIME</label><select id="booking-time" v-model="preferredTime" required><option v-for="time in availableTimes" :key="time" :value="time">{{ time }}</option></select></div>
-          </div>
-          <label class="field-label">CHOOSE HOW YOU'D LIKE TO PAY</label>
-          <div class="payment-choice-grid">
-            <label class="payment-choice" :class="{ 'payment-choice-active': paymentOption === 'deposit' }">
-              <input v-model="paymentOption" type="radio" name="payment-option" value="deposit" />
-              <span><strong>Pay a deposit</strong><small>{{ DEPOSIT_PERCENT }}% now · balance at the spa</small></span>
-            </label>
-            <label class="payment-choice" :class="{ 'payment-choice-active': paymentOption === 'full' }">
-              <input v-model="paymentOption" type="radio" name="payment-option" value="full" />
-              <span><strong>Pay in full</strong><small>Settle the treatment before arrival</small></span>
-            </label>
-          </div>
-          <div class="payment-summary">
-            <div><span>Selected experience</span><strong>{{ selectedItem?.name }}</strong></div>
-            <div><span>Full treatment price</span><strong>{{ formatZar(selectedItem?.priceCents || 0) }}</strong></div>
-            <div><span>{{ paymentOption === 'full' ? 'Pay today' : 'Deposit due today' }}</span><strong class="payment-total">{{ formatZar(amountDueCents) }}</strong></div>
-            <small v-if="paymentOption === 'deposit'">Remaining {{ formatZar((selectedItem?.priceCents || 0) - amountDueCents) }} is payable at the spa. Deposit percentage is a sample policy and can be changed before launch.</small>
-          </div>
-          <label class="field-label" for="guest-note">ANYTHING ELSE WE SHOULD KNOW? (OPTIONAL)</label>
-          <textarea id="guest-note" v-model="guestNote" rows="3" maxlength="500" placeholder="A treatment preference, special occasion or question..."></textarea>
-          <label class="privacy-consent">
-            <input v-model="privacyAccepted" type="checkbox" required />
-            <span>I understand that my contact details and booking preferences will be used to arrange this spa visit.</span>
-          </label>
-          <button class="button button-dark booking-submit" type="submit" :disabled="isSubmitting">
-            {{ isSubmitting ? 'CONNECTING TO YOCO…' : 'CONTINUE TO SECURE PAYMENT' }} <ArrowUpRight :size="17" />
-          </button>
-          <p class="form-disclaimer">Your appointment is only confirmed after Yoco verifies your payment. Card details are entered on Yoco's secure hosted checkout.</p>
-          <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
-        </form>
-        <div v-if="bookingStatus !== 'idle'" class="booking-status-panel" :class="'booking-status-' + bookingStatus" role="status">
-          <span class="booking-status-icon">
-            <Check v-if="bookingStatus === 'confirmed'" :size="21" />
-            <span v-else-if="bookingStatus === 'checking'" class="status-spinner"></span>
-            <X v-else :size="21" />
-          </span>
-          <div>
-            <strong>
-              {{ bookingStatus === 'confirmed' ? 'Your spa visit is confirmed.' :
-                 bookingStatus === 'checking' ? 'Verifying your payment…' :
-                 bookingStatus === 'payment_received_conflict' ? 'Payment received — follow-up needed.' :
-                 'Booking not confirmed.' }}
-            </strong>
-            <p>{{ bookingStatusMessage }}</p>
-            <small v-if="activeBookingId">Booking reference: {{ activeBookingId }}</small>
+
+        <div class="booking-form-wrap" data-reveal>
+          <form class="booking-form" @submit.prevent="startCheckout">
+            <div class="form-topline"><span>PLAN YOUR SŌMA VISIT</span><span>BOOKING / PAYMENT</span></div>
+            <label class="field-label" for="guest-name">YOUR NAME</label>
+            <input id="guest-name" v-model="guestName" type="text" placeholder="How should we address you?" autocomplete="name" minlength="2" maxlength="100" required />
+            <label class="field-label" for="guest-email">YOUR EMAIL</label>
+            <input id="guest-email" v-model="guestEmail" type="email" placeholder="Where can we reach you?" autocomplete="email" maxlength="254" required />
+            <label class="field-label" for="treatment-choice">CHOOSE YOUR RITUAL</label>
+            <select id="treatment-choice" v-model="selectedTreatment" required @change="updateAvailableTime(); formError = ''">
+              <optgroup label="Treatments"><option v-for="treatment in treatments" :key="treatment.id" :value="treatment.id">{{ treatment.name }} — {{ treatment.price }}</option></optgroup>
+              <optgroup label="Spa packages"><option v-for="pack in packages" :key="pack.id" :value="pack.id">{{ pack.name }} — {{ pack.price }}</option></optgroup>
+            </select>
+            <div class="form-split">
+              <div><label class="field-label" for="booking-date">PREFERRED DATE</label><input id="booking-date" v-model="preferredDate" type="date" required :min="new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' })" /></div>
+              <div><label class="field-label" for="booking-time">PREFERRED TIME</label><select id="booking-time" v-model="preferredTime" required><option v-for="time in availableTimes" :key="time" :value="time">{{ time }}</option></select></div>
+            </div>
+            <label class="field-label">HOW WOULD YOU LIKE TO PAY?</label>
+            <div class="payment-choice-grid">
+              <label class="payment-choice" :class="{ 'payment-choice-active': paymentOption === 'deposit' }"><input v-model="paymentOption" type="radio" name="payment-option" value="deposit" /><span><strong>Pay a deposit</strong><small>{{ DEPOSIT_PERCENT }}% now · balance at the spa</small></span></label>
+              <label class="payment-choice" :class="{ 'payment-choice-active': paymentOption === 'full' }"><input v-model="paymentOption" type="radio" name="payment-option" value="full" /><span><strong>Pay in full</strong><small>Settle the treatment before arrival</small></span></label>
+            </div>
+            <div class="payment-summary">
+              <div><span>Selected experience</span><strong>{{ selectedItem?.name }}</strong></div>
+              <div><span>Full treatment price</span><strong>{{ formatZar(selectedItem?.priceCents || 0) }}</strong></div>
+              <div><span>{{ paymentOption === 'full' ? 'Pay today' : 'Deposit due today' }}</span><strong class="payment-total">{{ formatZar(amountDueCents) }}</strong></div>
+              <small v-if="paymentOption === 'deposit'">Remaining {{ formatZar((selectedItem?.priceCents || 0) - amountDueCents) }} is payable at the spa. Deposit percentage is a sample policy and can be changed before launch.</small>
+            </div>
+            <label class="field-label" for="guest-note">ANYTHING ELSE WE SHOULD KNOW? (OPTIONAL)</label>
+            <textarea id="guest-note" v-model="guestNote" rows="3" maxlength="500" placeholder="A treatment preference, special occasion or question..."></textarea>
+            <label class="privacy-consent"><input v-model="privacyAccepted" type="checkbox" required /><span>I understand that my contact details and booking preferences will be used to arrange this spa visit.</span></label>
+            <button class="button button-dark booking-submit" type="submit" :disabled="isSubmitting">{{ isSubmitting ? 'CONNECTING TO YOCO…' : 'CONTINUE TO SECURE PAYMENT' }} <ArrowUpRight :size="17" /></button>
+            <p class="form-disclaimer">Your appointment is only confirmed after Yoco verifies your payment. Card details are entered on Yoco's secure hosted checkout.</p>
+            <p v-if="formError" class="form-error" role="alert">{{ formError }}</p>
+          </form>
+          <div v-if="bookingStatus !== 'idle'" class="booking-status-panel" :class="'booking-status-' + bookingStatus" role="status">
+            <span class="booking-status-icon"><Check v-if="bookingStatus === 'confirmed'" :size="21" /><span v-else-if="bookingStatus === 'checking'" class="status-spinner"></span><X v-else :size="21" /></span>
+            <div><strong>{{ bookingStatus === 'confirmed' ? 'Your spa visit is confirmed.' : bookingStatus === 'checking' ? 'Verifying your payment…' : bookingStatus === 'payment_received_conflict' ? 'Payment received — follow-up needed.' : 'Booking not confirmed.' }}</strong><p>{{ bookingStatusMessage }}</p><small v-if="activeBookingId">Booking reference: {{ activeBookingId }}</small></div>
           </div>
         </div>
       </section>
@@ -667,9 +661,9 @@ onMounted(() => {
 
     <footer id="contact" class="site-footer">
       <div class="footer-top">
-        <div class="footer-brand"><span class="footer-logo">SŌMA<span>°</span></span><p>BEAUTY SPA<br />A PLACE TO RETURN TO YOU.</p></div>
-        <div class="footer-note"><span>LEAVE A LITTLE LIGHTER.</span><h2>Take the calm<br /><em>with you.</em></h2></div>
-        <div class="footer-links"><span>EXPLORE SOMA</span><a href="#treatments">TREATMENTS ↗</a><a href="#the-spa">THE SPA ↗</a><a href="#spa-days">SPA DAYS ↗</a><a href="#book">ENQUIRE / BOOK ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div>
+        <div class="footer-brand"><span class="footer-logo">SŌMA<span>®</span></span><p>A NATURAL STATE OF BEING.<br />BEAUTY, BALANCED WITH NATURE.</p></div>
+        <div class="footer-note"><span>LEAVE A LITTLE LIGHTER.</span><h2>Take the quiet<br /><em>with you.</em></h2></div>
+        <div class="footer-links"><span>FIND YOUR WAY</span><a href="#the-spa">OUR APPROACH ↗</a><a href="#treatments">TREATMENTS ↗</a><a href="#spa-days">SPA DAYS ↗</a><a href="#book">ENQUIRE / BOOK ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div>
       </div>
       <div class="footer-bottom"><span>© {{ new Date().getFullYear() }} SŌMA BEAUTY SPA</span><span>TAKE A BREATH. YOU'RE HERE.</span><a href="#top">BACK TO THE TOP ↑</a></div>
     </footer>
