@@ -327,7 +327,6 @@ img { display: block; width: 100%; }
   .bird-flock,.flow-line,.feature-contour-art path { animation: none !important; }
 }
 
-/* ELEMENTAL ATMOSPHERES — shared interface, distinct palettes */
 .theme-light {
   --bg:#e9e7dc; --panel:#f2f0e8; --panel-soft:#dedfd2; --ink:#202f28; --muted:#5d6f64; --dim:#7f8d80; --line:rgba(32,47,40,.17);
   background:
@@ -382,9 +381,7 @@ img { display: block; width: 100%; }
   .main-nav { position:absolute; top:100%; left:0; right:0; display:none; align-items:stretch; flex-direction:column; gap:0; padding:12px 6% 20px; border:1px solid var(--line); border-top:0; border-radius:0 0 23px 23px; background:color-mix(in srgb,var(--panel) 97%,transparent); box-shadow:0 22px 38px rgba(0,0,0,.18); }
   .main-nav.nav-open { display:flex; }
   .main-nav>a:not(.nav-book-link) { padding:14px 3px; border-bottom:1px solid var(--line); font-size:8px; }
-  .element-portal { padding-top:12px; }
-  .portal-trigger { width:100%; justify-content:flex-start; }
-  .portal-menu { left:0; right:auto; width:min(100%,340px); }
+
   .theme-toggle { width:max-content; margin-top:12px; }
   .main-nav .nav-book-link { justify-content:space-between; margin-top:13px; }
   .hero-section { min-height:0; padding:70px 0 72px; }
