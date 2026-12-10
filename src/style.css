@@ -694,3 +694,153 @@ body {
 .theme-dark .site-footer{background:radial-gradient(ellipse at 80% 0%,rgba(135,101,159,.24),transparent 30rem),linear-gradient(120deg,#17131f,#2a2033 65%,#1e1828)}
 .theme-dark .footer-links>span,.theme-dark .footer-brand>p,.theme-dark .footer-bottom{color:#c7b9cd}
 @media(max-width:760px){.theme-toggle{min-height:40px}.theme-dark .main-nav{background:#211a2b}}
+
+
+/* SŌMA / WARM SENSUALITY — terracotta, rose, coral and wine */
+:root { --paper:#f8f1eb; --ink:#3a282b; --forest:#59343b; --sage:#dfb9ad; --olive:#9d6b60; --clay:#bd6954; --sand:#ead9ca; --line:rgba(58,40,43,.19); color-scheme:light; }
+html,body { background:#f8f1eb; color:#3a282b; }
+body { background:radial-gradient(ellipse at 12% 8%,rgba(238,195,177,.38),transparent 32rem),radial-gradient(ellipse at 88% 23%,rgba(225,179,181,.34),transparent 34rem),#f8f1eb; }
+.site-shell::before { opacity:.11; }
+.announcement-bar { color:#fff4ed; background:linear-gradient(100deg,#5b353e,#8b514b 52%,#613a43); }
+.announcement-track b,.marquee-track b { color:#f1c6ae; }
+.site-header { background:rgba(250,243,237,.86); border-bottom-color:rgba(86,50,56,.15); }
+.brand-name,.hero-copy h1 { color:#4b3035; }
+.brand-name span,.footer-logo span { color:#c2745e; }
+.brand-caption,.hero-orbit,.hero-art-index { color:#866d69; }
+.main-nav>a:hover,.footer-links a:hover { color:#b45f51; }
+.main-nav .nav-book-link { color:#56363b; border-color:rgba(86,54,59,.55); }
+.main-nav .nav-book-link:hover { color:#fff8f2; background:#633942; border-color:#633942; }
+.theme-toggle { color:#603c41; border-color:rgba(86,54,59,.32); background:rgba(255,255,255,.36); }
+.theme-toggle:hover { color:#fff; background:#a45d50; border-color:#a45d50; }
+.hero-section { min-height:760px; background:radial-gradient(ellipse at 78% 24%,rgba(240,189,178,.58),transparent 34%),radial-gradient(ellipse at 55% 83%,rgba(231,174,180,.38),transparent 34%),linear-gradient(125deg,#fbf3ec 0%,#f7e9e4 52%,#f0e2e2 100%); }
+.hero-section::before { background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(224,157,147,.32) 42%,rgba(195,111,103,.22)); box-shadow:inset 20px 20px 65px rgba(255,255,255,.62),0 30px 90px rgba(119,65,68,.1); }
+.hero-copy h1 em,.manifesto-heading h2 em,.treatments-heading-row h2 em,.packages-heading h2 em,.ritual-steps>h2 em,.love-intro h2 em,.booking-heading h2 em { color:#a45e54; }
+.eyebrow-dot { background:#c2745e; box-shadow:0 0 0 5px rgba(194,116,94,.15),0 0 22px rgba(194,116,94,.28); }
+.hero-description,.manifesto-copy>p:not(.manifesto-lead),.treatments-heading-row>div:first-child>p,.service-info>p,.packages-heading>p,.package-info p,.step-card p,.booking-heading>p { color:#786967; }
+.button-dark { color:#fff8f2; border-radius:2px 17px 2px 17px; background:linear-gradient(115deg,#603941,#98574d 62%,#bd725e); box-shadow:0 10px 24px rgba(103,55,57,.16); }
+.button-dark:hover { background:linear-gradient(115deg,#a75d52,#cb8068); }
+.hero-image-main { box-shadow:0 25px 65px rgba(93,50,51,.16); }
+.hero-image-small { border-color:rgba(251,243,236,.9); box-shadow:0 18px 38px rgba(93,50,51,.14); }
+.hero-sticker { color:#603b40; background:linear-gradient(145deg,#f7e1d7,#e8bdba 68%,#e0b29f); border:1px solid rgba(255,255,255,.8); box-shadow:0 15px 35px rgba(103,55,57,.12),inset 0 1px 12px rgba(255,255,255,.7); }
+.hero-sticker em,.hero-handwritten,.scribble-star,.quote-mark { color:#b76555; }
+.hero-bottomline { color:#816d68; border-color:rgba(86,50,56,.17); }
+.marquee-band { color:#fff5ef; background:linear-gradient(100deg,#56323a,#8b5048 52%,#56323a); box-shadow:0 15px 35px rgba(83,47,49,.08); }
+.manifesto-section,.packages-section,.booking-section { background:radial-gradient(ellipse at 100% 90%,rgba(229,183,174,.26),transparent 30rem),#faf4ee; }
+.manifesto-lead { color:#59383e; }
+.text-link,.package-info button { border-color:#c2745e; }
+.manifesto-stamp { color:#b76555; border-color:#c2745e; }
+.treatments-section { background:radial-gradient(ellipse at 4% 15%,rgba(237,194,179,.46),transparent 28rem),radial-gradient(ellipse at 94% 88%,rgba(224,176,177,.4),transparent 32rem),linear-gradient(135deg,#f2e4dc,#f8eae4 55%,#f0e2e0); }
+.filter-button { color:#694a4a; border-color:rgba(86,50,56,.28); }
+.filter-button:hover,.filter-button.filter-active { color:#fff8f2; border-color:#633942; background:linear-gradient(110deg,#603941,#98574d); }
+.service-image { box-shadow:0 14px 30px rgba(93,50,51,.1); }
+.service-image img { filter:saturate(.9) contrast(.97); }
+.service-tag { color:#fff6ee; background:rgba(94,53,58,.86); border:1px solid rgba(255,255,255,.25); border-radius:2px 10px 2px 10px; backdrop-filter:blur(10px); }
+.service-add { color:#744b4b; border-color:#b86b5a; }
+.service-add:hover { color:#fff; background:#b86b5a; border-color:#b86b5a; }
+.service-bottomline button:hover { color:#b76555; }
+.feature-section { background:radial-gradient(ellipse at 82% 18%,rgba(177,104,89,.28),transparent 35rem),linear-gradient(120deg,#4a2c35,#673c42 60%,#4c3039); }
+.feature-small-title,.feature-perks span,.feature-asterisk { color:#edc3ae; }
+.feature-copy h2 em { color:#f0c5b4; }
+.packages-heading h2 em { color:#a45e54; }
+.package-card,.package-sage,.package-clay { overflow:hidden; border:1px solid rgba(100,57,59,.1); border-radius:3px 30px 3px 3px; background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(239,218,207,.84)); box-shadow:0 18px 40px rgba(89,52,59,.07); }
+.package-sage { background:linear-gradient(145deg,#f7ede7,#e7d1ca); }
+.package-clay { background:linear-gradient(145deg,#f7e6df,#ebc9c2); }
+.package-image img { filter:saturate(.9); }
+.package-image>span { background:linear-gradient(145deg,#653942,#a45d50); box-shadow:0 5px 18px rgba(64,35,38,.18); }
+.package-info h3 { color:#59383e; }
+.package-info p { color:#786967; }
+.ritual-steps { background:radial-gradient(ellipse at 90% 20%,rgba(232,190,179,.48),transparent 30rem),linear-gradient(120deg,#f0e2dc,#f6e8e3 55%,#ecd9d6); }
+.step-card { border-color:rgba(100,57,59,.2); border-radius:2px 22px 2px 2px; background:rgba(255,255,255,.27); backdrop-filter:blur(8px); }
+.step-symbol { color:#b76555; }
+.step-card h3 { color:#59383e; }
+.love-section { color:#563740; background:radial-gradient(ellipse at 8% 90%,rgba(246,200,184,.58),transparent 31rem),linear-gradient(120deg,#e6c1b8,#f0d4cc 55%,#e5c3c4); }
+.love-section .section-kicker { border-color:rgba(86,55,64,.22); }
+.love-intro h2 em { color:#8d4f4e; }
+.love-intro>p { color:#745c5b; }
+.review-panel { border:1px solid rgba(255,255,255,.78); border-radius:3px 28px 3px 3px; background:rgba(255,249,244,.72); box-shadow:0 20px 50px rgba(89,52,59,.1); backdrop-filter:blur(18px); }
+.review-stars { color:#bd6954; }
+.review-controls button { color:#603b40; border-color:#a45e54; }
+.review-controls button:hover { color:#fff; background:#633942; }
+.booking-heading>p { color:#786967; }
+.booking-doodle { color:#b76555; }
+.booking-form { border:1px solid rgba(255,255,255,.82); border-radius:3px 28px 3px 3px; background:linear-gradient(145deg,rgba(244,226,218,.9),rgba(239,219,216,.9)); box-shadow:0 22px 60px rgba(89,52,59,.1); }
+.booking-form input,.booking-form select,.booking-form textarea { color:#493237; border-bottom-color:rgba(86,50,56,.3); }
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus { border-bottom-color:#b76555; }
+.booking-form input::placeholder,.booking-form textarea::placeholder { color:#93817b; }
+.payment-choice { border-color:rgba(86,50,56,.22); border-radius:2px 13px 2px 2px; background:rgba(255,255,255,.38); }
+.payment-choice-active { border-color:#a45e54; background:linear-gradient(120deg,rgba(231,190,179,.66),rgba(239,205,197,.58)); }
+.payment-choice input,.privacy-consent input { accent-color:#a45e54; }
+.payment-summary { border:1px solid rgba(86,50,56,.1); border-radius:2px 13px 2px 2px; background:rgba(255,255,255,.5); }
+.payment-summary .payment-total { color:#633942; }
+.privacy-consent { color:#786967; }
+.form-error { color:#7f3f3d; background:#f1dbd4; }
+.form-success { color:#4e5141; background:#dfe7d9; }
+.booking-status-panel { border-left-color:#a45e54; border-radius:2px 16px 2px 2px; background:#f0ded8; }
+.booking-status-icon { color:#8d4f4e; }
+.booking-status-confirmed { background:#e1e8dc; border-left-color:#68836b; }
+.booking-status-payment_failed,.booking-status-expired { background:#f2dfd9; border-left-color:#b86b5a; }
+.booking-status-payment_received_conflict { background:#f0e4d2; border-left-color:#a17b53; }
+.status-spinner { border-top-color:#a45e54; }
+.site-footer { background:radial-gradient(ellipse at 80% 0%,rgba(188,110,94,.25),transparent 30rem),linear-gradient(120deg,#38252c,#59343d 65%,#432a32); }
+.footer-note>span { color:#edc3ae; }
+.footer-note h2 em { color:#f0c5b4; }
+.footer-links>span,.footer-brand>p,.footer-bottom { color:#ddc9c0; }
+.footer-bottom a { color:#f0bba8; }
+.instagram-float { color:#fff6ef; background:linear-gradient(145deg,#75414a,#b46a59); box-shadow:0 8px 28px rgba(64,35,38,.24); }
+@media(max-width:760px){.site-header{background:rgba(250,243,237,.96)}.main-nav{background:#faf3ed}.hero-section{background:linear-gradient(145deg,#fbf3ec,#f7e9e4 68%,#f0e2e2)}}
+
+/* Warm sensuality night palette */
+.theme-dark { --paper:#191316; --ink:#f4e9e3; --forest:#332128; --sage:#79514f; --olive:#e0a58c; --clay:#df947d; --sand:#35272a; --line:rgba(248,225,216,.17); color:#f4e9e3; background:#191316; }
+.theme-dark .announcement-bar,.theme-dark .marquee-band { color:#fff3eb; background:linear-gradient(100deg,#1b1216,#49272f 52%,#21151a); }
+.theme-dark .site-header { background:rgba(29,20,23,.9); border-bottom-color:rgba(248,225,216,.13); }
+.theme-dark .brand-name,.theme-dark .hero-copy h1,.theme-dark .manifesto-heading h2,.theme-dark .treatments-heading-row h2,.theme-dark .packages-heading h2,.theme-dark .ritual-steps>h2,.theme-dark .love-intro h2,.theme-dark .booking-heading h2,.theme-dark .package-info h3,.theme-dark .step-card h3 { color:#f5eae3; }
+.theme-dark .brand-caption,.theme-dark .hero-description,.theme-dark .hero-bottomline,.theme-dark .manifesto-copy>p:not(.manifesto-lead),.theme-dark .service-info>p,.theme-dark .package-info p,.theme-dark .step-card p,.theme-dark .love-intro>p,.theme-dark .booking-heading>p { color:#c6b4ad; }
+.theme-dark .main-nav>a,.theme-dark .footer-links a { color:#f0dfd8; }
+.theme-dark .theme-toggle { color:#f2e4de; border-color:rgba(248,225,216,.3); background:rgba(255,255,255,.04); }
+.theme-dark .hero-section { background:radial-gradient(ellipse at 78% 24%,rgba(153,83,82,.31),transparent 34%),radial-gradient(ellipse at 55% 83%,rgba(151,85,91,.22),transparent 34%),linear-gradient(125deg,#20171a,#302025 52%,#292027); }
+.theme-dark .hero-section::before { background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(178,104,93,.22) 42%,rgba(150,80,91,.18)); box-shadow:inset 20px 20px 65px rgba(255,255,255,.06),0 30px 90px rgba(0,0,0,.22); }
+.theme-dark .hero-copy h1 em,.theme-dark .manifesto-heading h2 em,.theme-dark .treatments-heading-row h2 em,.theme-dark .packages-heading h2 em,.theme-dark .ritual-steps>h2 em,.theme-dark .love-intro h2 em,.theme-dark .booking-heading h2 em { color:#e8b7a2; }
+.theme-dark .hero-sticker { color:#f7e8e1; background:linear-gradient(145deg,#69464b,#915c59 70%,#81505d); border-color:rgba(255,255,255,.16); }
+.theme-dark .hero-sticker em,.theme-dark .hero-handwritten,.theme-dark .scribble-star,.theme-dark .quote-mark { color:#e8a28b; }
+.theme-dark .hero-orbit,.theme-dark .hero-art-index { color:#d6b7ac; }
+.theme-dark .button-dark { color:#fff7f1; background:linear-gradient(115deg,#8b4e4d,#b86c58 62%,#c98369); }
+.theme-dark .manifesto-section,.theme-dark .packages-section,.theme-dark .booking-section { background:radial-gradient(ellipse at 100% 90%,rgba(151,78,84,.19),transparent 30rem),#20171a; }
+.theme-dark .manifesto-lead { color:#f1ddd4; }
+.theme-dark .text-link { color:#f2d8cd; border-color:#d98b75; }
+.theme-dark .manifesto-stamp { color:#e6a28c; border-color:#c77b68; }
+.theme-dark .treatments-section { background:radial-gradient(ellipse at 4% 15%,rgba(160,91,77,.2),transparent 28rem),radial-gradient(ellipse at 94% 88%,rgba(130,69,76,.18),transparent 32rem),linear-gradient(135deg,#2a1d20,#322125 55%,#2a2025); }
+.theme-dark .filter-button { color:#ead8d0; border-color:rgba(248,225,216,.25); }
+.theme-dark .filter-button:hover,.theme-dark .filter-button.filter-active { color:#fff; background:linear-gradient(110deg,#814848,#ad6553); border-color:transparent; }
+.theme-dark .service-tag { color:#fff5ee; background:rgba(62,34,39,.87); }
+.theme-dark .service-add { color:#f0c4b3; border-color:#d58a74; }
+.theme-dark .feature-section { background:radial-gradient(ellipse at 82% 18%,rgba(178,101,82,.23),transparent 35rem),linear-gradient(120deg,#26191d,#4a292e 60%,#2d1d22); }
+.theme-dark .feature-copy h2 em,.theme-dark .feature-small-title,.theme-dark .feature-perks span { color:#e8b7a2; }
+.theme-dark .package-card,.theme-dark .package-sage,.theme-dark .package-clay { border-color:rgba(248,225,216,.11); background:linear-gradient(145deg,#493036,#332429); box-shadow:0 18px 40px rgba(0,0,0,.2); }
+.theme-dark .package-image>span { background:linear-gradient(145deg,#814848,#ad6553); }
+.theme-dark .ritual-steps { background:radial-gradient(ellipse at 90% 20%,rgba(164,91,79,.22),transparent 30rem),linear-gradient(120deg,#2b1e22,#382529 55%,#2a2025); }
+.theme-dark .step-card { border-color:rgba(248,225,216,.16); background:rgba(255,255,255,.035); }
+.theme-dark .step-symbol { color:#e6a28c; }
+.theme-dark .love-section { color:#f4e9e3; background:radial-gradient(ellipse at 8% 90%,rgba(171,89,91,.21),transparent 31rem),linear-gradient(120deg,#4b2d34,#5d363c 55%,#3b2a31); }
+.theme-dark .love-section .section-kicker { border-color:rgba(248,225,216,.2); }
+.theme-dark .review-panel { border-color:rgba(255,255,255,.12); color:#f4e9e3; background:rgba(35,24,27,.78); box-shadow:0 20px 50px rgba(0,0,0,.23); }
+.theme-dark .review-stars { color:#e9aa91; }
+.theme-dark .review-controls button { color:#f4e9e3; border-color:#cf8e7b; }
+.theme-dark .booking-form { border-color:rgba(255,255,255,.12); background:linear-gradient(145deg,#3b292d,#30252b); box-shadow:0 22px 60px rgba(0,0,0,.22); }
+.theme-dark .booking-form input,.theme-dark .booking-form select,.theme-dark .booking-form textarea { color:#f5eae3; border-bottom-color:rgba(248,225,216,.24); }
+.theme-dark .booking-form input::placeholder,.theme-dark .booking-form textarea::placeholder { color:#bba9a2; }
+.theme-dark .payment-choice,.theme-dark .payment-summary { color:#f4e9e3; border-color:rgba(248,225,216,.18); background:rgba(255,255,255,.035); }
+.theme-dark .payment-choice-active { border-color:#c77b68; background:linear-gradient(120deg,rgba(165,86,79,.28),rgba(176,101,86,.2)); }
+.theme-dark .privacy-consent,.theme-dark .payment-choice small,.theme-dark .payment-summary>div span,.theme-dark .payment-summary>small { color:#c6b4ad; }
+.theme-dark .payment-summary .payment-total { color:#f0c8b8; }
+.theme-dark .booking-status-panel { color:#f4e9e3; background:#493037; border-left-color:#d98b75; }
+.theme-dark .booking-status-panel p,.theme-dark .booking-status-panel small { color:#d8c4bc; }
+.theme-dark .booking-status-confirmed { background:#293a31; border-left-color:#8bb89b; }
+.theme-dark .booking-status-payment_failed,.theme-dark .booking-status-expired { background:#4c2c31; border-left-color:#df947d; }
+.theme-dark .booking-status-payment_received_conflict { background:#45372d; border-left-color:#c5a078; }
+.theme-dark .form-error { color:#ffe4dc; background:#5b3033; }
+.theme-dark .form-success { color:#e7f0e4; background:#30463a; }
+.theme-dark .site-footer { background:radial-gradient(ellipse at 80% 0%,rgba(178,91,80,.2),transparent 30rem),linear-gradient(120deg,#1b1216,#3b2229 65%,#26191f); }
+.theme-dark .footer-note>span,.theme-dark .footer-bottom a { color:#e8b7a2; }
+.theme-dark .footer-links>span,.theme-dark .footer-brand>p,.theme-dark .footer-bottom { color:#d5c1b8; }
+.theme-dark .instagram-float { color:#fff5ee; background:linear-gradient(145deg,#82484b,#b86c58); }
+@media(max-width:760px){.theme-dark .main-nav{background:#20171a}}
