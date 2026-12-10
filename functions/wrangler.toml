@@ -1,0 +1,15 @@
+name = "soma-spa-api"
+main = "src/index.js"
+compatibility_date = "2026-12-10"
+
+[vars]
+FRONTEND_ORIGIN = "https://REPLACE-WITH-YOUR-RENDER-STATIC-SITE.onrender.com"
+DEPOSIT_PERCENT = "30"
+BOOKING_TIMEZONE = "Africa/Johannesburg"
+EMAIL_FROM = "SŌMA Beauty Spa <bookings@example.com>"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soma-spa-bookings"
+database_id = "REPLACE-WITH-CLOUDFLARE-D1-DATABASE-ID"
+migrations_dir = "migrations"

@@ -53,4 +53,4 @@ Publish an appropriate privacy notice and booking/cancellation policy before col
 
 ## Appearance
 
-The site includes a dreamlike light theme and a matching dark theme. Visitors can switch using the navigation control; the choice is saved in local storage. On first visit, the site follows the operating system colour preference.
+Dreamlike light and dark themes are available from the navigation toggle. The choice is saved in local storage; first-time visitors inherit their operating-system preference.

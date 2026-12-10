@@ -1,0 +1,23 @@
+{
+  "name": "soma-beauty-spa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "check:worker": "node --check functions/src/index.js && node --check functions/scripts/register-yoco-webhook.mjs",
+    "preview": "vite preview"
+  },
+  "overrides": { "vite": { "rollup": "npm:@rollup/wasm-node" } },
+  "dependencies": {
+    "lucide-vue-next": "^0.468.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7",
+    "vue-tsc": "^2.2.0"
+  }
+}
