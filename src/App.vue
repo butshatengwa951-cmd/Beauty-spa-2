@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { ArrowUpRight, Check, ChevronDown, Instagram, Menu, Moon, Plus, Sun, X } from 'lucide-vue-next'
+import { ArrowUpRight, Check, Instagram, Menu, Moon, Plus, Sun, X } from 'lucide-vue-next'
 
 type Treatment = {
   id: string
@@ -35,16 +35,6 @@ const DEPOSIT_PERCENT = Number.parseInt(import.meta.env.VITE_DEPOSIT_PERCENT || 
 
 const menuOpen = ref(false)
 const isDark = ref(true)
-type ElementName = 'water' | 'earth' | 'air' | 'fire'
-const element = ref<ElementName>('water')
-const elementPortalOpen = ref(false)
-const elementalThemes: Array<{ id: ElementName; name: string; mood: string; symbol: string }> = [
-  { id: 'water', name: 'Water', mood: 'Deep currents · clarity · renewal', symbol: '≈' },
-  { id: 'earth', name: 'Earth', mood: 'Rooted calm · moss · stillness', symbol: '❧' },
-  { id: 'air', name: 'Air', mood: 'Mist · breath · quiet space', symbol: '⌁' },
-  { id: 'fire', name: 'Fire', mood: 'Warmth · ember · restoration', symbol: '✳' },
-]
-const activeElement = computed(() => elementalThemes.find((palette) => palette.id === element.value) || elementalThemes[0])
 const activeFilter = ref('All')
 const selectedTreatment = ref('botanical-facial')
 const paymentOption = ref<'deposit' | 'full'>('deposit')
@@ -272,13 +262,6 @@ function toggleTheme() {
 
 function closeMenu() {
   menuOpen.value = false
-  elementPortalOpen.value = false
-}
-
-function setElement(nextElement: ElementName) {
-  element.value = nextElement
-  elementPortalOpen.value = false
-  localStorage.setItem('soma-element', nextElement)
 }
 
 async function startCheckout() {
@@ -412,11 +395,6 @@ onMounted(() => {
   const savedTheme = localStorage.getItem('soma-theme-v2')
   isDark.value = savedTheme ? savedTheme === 'dark' : true
 
-  const savedElement = localStorage.getItem('soma-element')
-  if (elementalThemes.some((palette) => palette.id === savedElement)) {
-    element.value = savedElement as ElementName
-  }
-
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#06171d' : '#e9e7dc')
 
   if ('IntersectionObserver' in window) {
@@ -443,7 +421,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="site-shell" :class="{ 'theme-light': !isDark }" :data-element="element">
+  <div class="site-shell" :class="{ 'theme-light': !isDark }">
     <div class="grain-layer" aria-hidden="true"></div>
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
@@ -483,22 +461,6 @@ onMounted(() => {
         <a href="#rituals" @click="closeMenu">RITUALS</a>
         <a href="#spa-days" @click="closeMenu">SPA DAYS</a>
         <a href="#book" @click="closeMenu">VISIT SŌMA</a>
-
-        <div class="element-portal" :class="{ 'portal-open': elementPortalOpen }">
-          <button class="portal-trigger" type="button" :aria-expanded="elementPortalOpen" aria-label="Choose the atmosphere" @click.stop="elementPortalOpen = !elementPortalOpen">
-            <span class="portal-orb">{{ activeElement.symbol }}</span>
-            <span class="portal-trigger-copy"><small>ATMOSPHERE</small>{{ activeElement.name }}</span>
-            <ChevronDown :size="13" />
-          </button>
-          <div v-if="elementPortalOpen" class="portal-menu">
-            <p>CHOOSE YOUR ELEMENT</p>
-            <button v-for="palette in elementalThemes" :key="palette.id" type="button" :class="{ 'is-selected': element === palette.id }" @click="setElement(palette.id)">
-              <span class="portal-swatch" :class="'swatch-' + palette.id">{{ palette.symbol }}</span>
-              <span><strong>{{ palette.name }}</strong><small>{{ palette.mood }}</small></span>
-              <span v-if="element === palette.id" class="portal-check">✓</span>
-            </button>
-          </div>
-        </div>
 
         <button class="theme-toggle" type="button" :aria-label="isDark ? 'Switch to day mode' : 'Switch to night mode'" :aria-pressed="isDark" @click="toggleTheme">
           <Sun v-if="isDark" :size="14" /><Moon v-else :size="14" /><span>{{ isDark ? 'DAY' : 'NIGHT' }}</span>

@@ -68,28 +68,6 @@ img { display: block; width: 100%; }
 .nav-book-link:hover { transform: translateY(-2px); box-shadow: 0 8px 26px color-mix(in srgb,var(--accent) 22%,transparent); }
 .theme-toggle { min-height: 35px; display: inline-flex; align-items: center; gap: 7px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: transparent; font: 7px var(--mono); letter-spacing: .1em; transition: border-color .25s ease,color .25s ease; }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.element-portal { position: relative; }
-.portal-trigger { min-height: 43px; display: flex; align-items: center; gap: 9px; padding: 4px 12px 4px 5px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: rgba(255,255,255,.025); transition: border-color .3s ease,background .3s ease; }
-.portal-trigger:hover,.portal-open .portal-trigger { border-color: color-mix(in srgb,var(--accent) 55%,transparent); background: var(--accent-wash); }
-.portal-orb { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; color: var(--bg); background: var(--accent); font: 18px var(--display); }
-.portal-trigger-copy { display: grid; gap: 2px; text-align: left; font: 9px var(--mono); }
-.portal-trigger-copy small { color: var(--dim); font-size: 6px; letter-spacing: .12em; }
-.portal-trigger>svg { color: var(--dim); transition: transform .25s ease; }
-.portal-open .portal-trigger>svg { transform: rotate(180deg); }
-.portal-menu { position: absolute; top: calc(100% + 12px); right: 0; z-index: 50; width: 290px; padding: 13px; border: 1px solid var(--line); border-radius: 18px 18px 18px 5px; background: color-mix(in srgb,var(--panel) 96%,transparent); box-shadow: 0 20px 70px rgba(0,0,0,.35); backdrop-filter: blur(20px); animation: portal-appear .3s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes portal-appear { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-.portal-menu>p { margin: 4px 8px 10px; color: var(--dim); font: 7px var(--mono); letter-spacing: .13em; }
-.portal-menu>button { width: 100%; display: flex; align-items: center; gap: 11px; padding: 10px 9px; border: 0; border-radius: 11px; color: var(--ink); background: transparent; text-align: left; transition: background .2s ease; }
-.portal-menu>button:hover,.portal-menu>button.is-selected { background: var(--accent-wash); }
-.portal-swatch { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; color: white; font: 18px var(--display); }
-.swatch-water { background: linear-gradient(135deg,#0b515d,#43e4d6); }
-.swatch-earth { background: linear-gradient(135deg,#263f2e,#b0c47b); }
-.swatch-air { background: linear-gradient(135deg,#414f56,#d0ddd8); }
-.swatch-fire { background: linear-gradient(135deg,#5e3026,#f4a35e); }
-.portal-menu>button>span:nth-child(2) { display: grid; gap: 3px; }
-.portal-menu strong { font: 500 16px var(--display); }
-.portal-menu small { color: var(--dim); font: 7px var(--mono); letter-spacing: .035em; }
-.portal-check { margin-left: auto; color: var(--accent); font-size: 14px; }
 .mobile-menu-button { display: none; border: 0; color: var(--ink); background: transparent; padding: 8px; }
 
 /* HERO / ATMOSPHERIC LANDSCAPE */
@@ -350,18 +328,6 @@ img { display: block; width: 100%; }
 }
 
 /* ELEMENTAL ATMOSPHERES — shared interface, distinct palettes */
-.site-shell[data-element="earth"] {
-  --accent:#b7e36b; --accent-secondary:#d5c58f; --accent-wash:rgba(183,227,107,.11);
-  --bg:#0d1711; --panel:#14221a; --panel-soft:#1b3021; --ink:#eff1e5; --muted:#c1cdb9; --dim:#91a18b; --line:rgba(197,222,178,.17);
-}
-.site-shell[data-element="air"] {
-  --accent:#c6d2d8; --accent-secondary:#9cafa8; --accent-wash:rgba(198,210,216,.1);
-  --bg:#171d20; --panel:#20292d; --panel-soft:#2b363a; --ink:#eff2ee; --muted:#c6cfcc; --dim:#9ba9a8; --line:rgba(213,226,225,.19);
-}
-.site-shell[data-element="fire"] {
-  --accent:#ff9d45; --accent-secondary:#ffc75e; --accent-wash:rgba(255,157,69,.12);
-  --bg:#190d12; --panel:#28141a; --panel-soft:#35151e; --ink:#f5eee6; --muted:#d4c0b6; --dim:#a38d83; --line:rgba(255,198,155,.17);
-}
 .theme-light {
   --bg:#e9e7dc; --panel:#f2f0e8; --panel-soft:#dedfd2; --ink:#202f28; --muted:#5d6f64; --dim:#7f8d80; --line:rgba(32,47,40,.17);
   background:
@@ -372,8 +338,7 @@ img { display: block; width: 100%; }
 .theme-light .grain-layer { opacity: .12; mix-blend-mode: multiply; }
 .theme-light .announcement-bar { color:#5b6a5f; background:rgba(233,231,220,.82); border-color:rgba(32,47,40,.1); }
 .theme-light .site-header { background:rgba(233,231,220,.84); }
-.theme-light .brand-caption,.theme-light .main-nav>a:not(.nav-book-link),.theme-light .theme-toggle,.theme-light .portal-menu>button { color:var(--muted); }
-.theme-light .portal-menu { background:rgba(244,242,232,.97); box-shadow:0 20px 70px rgba(27,42,31,.16); }
+.theme-light .brand-caption,.theme-light .main-nav>a:not(.nav-book-link),.theme-light .theme-toggle { color:var(--muted); }
 .theme-light .hero-background-wash { background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 84%,transparent) 19%,color-mix(in srgb,var(--bg) 13%,transparent) 66%,color-mix(in srgb,var(--bg) 26%,transparent) 100%),linear-gradient(0deg,var(--bg),transparent 35%,color-mix(in srgb,var(--bg) 17%,transparent)); }
 .theme-light .hero-copy h1,.theme-light .philosophy-statement h2,.theme-light .ritual-menu-heading h2,.theme-light .spa-days-heading h2,.theme-light .journey-heading h2,.theme-light .booking-intro h2 { color:var(--ink); }
 .theme-light .hero-intro,.theme-light .philosophy-copy>p:not(.philosophy-lead),.theme-light .ritual-menu-heading>p,.theme-light .spa-days-heading>p,.theme-light .journey-step p,.theme-light .guest-notes-heading>p:last-child,.theme-light .booking-intro>p:not(.section-kicker) { color:var(--muted); }
@@ -397,10 +362,6 @@ img { display: block; width: 100%; }
 .theme-light .footer-links>a { color:var(--muted); }
 .theme-light .instagram-float { color:var(--bg); }
 .theme-light .flow-field { opacity:.2; }
-.theme-light[data-element="water"] { --bg:#e9e7dc; --panel:#f2f0e8; --panel-soft:#dce3db; --ink:#202f2c; --muted:#5d6f68; --dim:#7f8d86; --line:rgba(32,47,44,.17); --accent:#177f7e; --accent-secondary:#6da8a0; --accent-wash:rgba(23,127,126,.1); }
-.theme-light[data-element="earth"] { --bg:#e8e9dc; --panel:#f2f1e7; --panel-soft:#dce2d3; --ink:#2a3429; --muted:#65705d; --dim:#87917b; --line:rgba(42,52,41,.17); --accent:#688b46; --accent-secondary:#b17b4e; --accent-wash:rgba(104,139,70,.1); }
-.theme-light[data-element="air"] { --bg:#e8ece9; --panel:#f3f5f1; --panel-soft:#dce4e1; --ink:#273538; --muted:#617274; --dim:#87999a; --line:rgba(39,53,56,.17); --accent:#637e84; --accent-secondary:#8fa8a5; --accent-wash:rgba(99,126,132,.1); }
-.theme-light[data-element="fire"] { --bg:#eee6da; --panel:#f7f0e6; --panel-soft:#ead9cc; --ink:#3f2c28; --muted:#7c6156; --dim:#a08779; --line:rgba(63,44,40,.17); --accent:#a64c32; --accent-secondary:#c18a3f; --accent-wash:rgba(166,76,50,.1); }
 
 /* Responsive layout */
 @media (max-width:1100px) {
