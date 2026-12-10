@@ -456,3 +456,305 @@ img { display: block; width: 100%; }
   .footer-top { grid-template-columns: 1fr; }
   .footer-note,.footer-links { grid-column: auto; grid-row: auto; }
 }
+
+
+/* SŌMA / softer, more fluid finishing layer */
+:root {
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Nunito Sans', sans-serif;
+  --line: rgba(50, 65, 52, .14);
+}
+body, button, input, select, textarea { font-family: var(--sans); }
+body { letter-spacing: .005em; }
+.site-shell { overflow: clip; }
+
+/* Softer navigation and controls */
+.site-header { border-bottom-color: transparent; }
+.main-nav {
+  gap: clamp(5px, 1vw, 14px);
+  padding: 8px 9px 8px 17px;
+  border: 1px solid rgba(54, 72, 57, .09);
+  border-radius: 999px;
+  background: rgba(247, 245, 235, .48);
+}
+.main-nav>a:not(.nav-book-link) {
+  padding: 11px 13px;
+  border-radius: 999px;
+}
+.main-nav>a:not(.nav-book-link):hover {
+  color: var(--forest);
+  background: rgba(124, 143, 109, .12);
+}
+.nav-book-link {
+  min-height: 43px;
+  padding: 0 19px;
+  border-radius: 999px;
+}
+.theme-toggle { border-radius: 999px; padding: 0 13px; }
+.button { border-radius: 999px; padding-inline: 24px; }
+.text-link { border-bottom-color: rgba(185,120,96,.55); }
+
+/* Soft shapes, layered sections and a gentler reading rhythm */
+.hero-section { padding-top: 98px; padding-bottom: 83px; }
+.hero-landscape {
+  left: 45%;
+  border-radius: 52% 0 0 38% / 45% 0 0 36%;
+}
+.hero-landscape img { transform: scale(1.025); }
+.hero-landscape-wash {
+  background: linear-gradient(90deg, var(--paper) 0%, rgba(233,231,220,.78) 18%, rgba(233,231,220,.14) 62%, rgba(26,42,32,.08) 100%), linear-gradient(0deg, rgba(25,40,31,.2), transparent 45%);
+}
+.hero-copy h1 {
+  font-size: clamp(76px, 8.6vw, 128px);
+  line-height: .87;
+  letter-spacing: -.065em;
+}
+.hero-copy h1 em { letter-spacing: -.045em; }
+.hero-description { max-width: 445px; line-height: 2.05; }
+.hero-image-frame {
+  border-radius: 49% 49% 43% 43% / 39% 39% 28% 28%;
+  box-shadow: 0 28px 70px rgba(33,51,39,.14);
+}
+.hero-image-frame>img { filter: saturate(.66) contrast(.93); }
+.hero-detail-card {
+  width: 238px;
+  min-height: 145px;
+  border-radius: 26px 26px 26px 7px;
+  box-shadow: 0 20px 48px rgba(34,47,36,.12);
+}
+.hero-note { border-radius: 999px; }
+.hero-bottomline { border-top-color: rgba(41,53,44,.15); }
+
+/* A subtle sense of continuity between sections */
+.intro-section {
+  z-index: 4;
+  margin-top: -46px;
+  position: relative;
+  border-radius: clamp(42px,7vw,92px) clamp(42px,7vw,92px) 0 0;
+  box-shadow: 0 -18px 55px rgba(51,65,52,.035);
+}
+.intro-heading h2,.treatments-heading-row h2,.packages-heading h2,.ritual-heading h2,.love-intro h2,.booking-heading h2 {
+  line-height: .9;
+  letter-spacing: -.055em;
+}
+.intro-lead { font-size: 32px; line-height: 1.16; }
+.intro-copy>p:not(.intro-lead) { line-height: 2.05; }
+.intro-flower { opacity: .68; }
+.treatments-section {
+  position: relative;
+  z-index: 3;
+  margin-top: -42px;
+  padding-top: 145px;
+  border-radius: clamp(42px,7vw,88px) clamp(42px,7vw,88px) 0 0;
+}
+.treatments-heading-row h2 { font-size: clamp(65px,7.2vw,101px); }
+.filter-button { border-radius: 999px; padding-inline: 19px; }
+.filter-button:hover,.filter-button.filter-active { box-shadow: 0 8px 18px rgba(38,59,48,.12); }
+
+/* Treatment photography and cards lose their hard corners */
+.service-grid { gap: 58px 28px; }
+.service-card { transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.service-card:hover { transform: translateY(-5px); }
+.service-image {
+  border-radius: 48% 48% 27px 27px / 28% 28% 22px 22px;
+  box-shadow: 0 16px 36px rgba(36,55,40,.09);
+}
+.service-image img { filter: saturate(.72) contrast(.94); }
+.service-tag { border-radius: 999px; padding: 9px 13px; }
+.service-quick-add { border-radius: 50%; width: 43px; height: 43px; }
+.service-title-line h3 { letter-spacing: -.03em; }
+.service-info>p { line-height: 1.95; }
+.service-book-link { border-bottom: 0; }
+.service-book-link svg { transition: transform .55s cubic-bezier(.22,1,.36,1); }
+.service-book-link:hover svg { transform: translate(4px,-3px); }
+
+/* Landscape interlude should feel like an invitation, not a hard banner */
+.interlude-section { padding: 20px clamp(12px,2.5vw,38px); background: var(--paper-light); }
+.interlude-image {
+  min-height: 700px;
+  overflow: hidden;
+  border-radius: 76px 22px 76px 22px;
+  isolation: isolate;
+}
+.interlude-image>img { filter: saturate(.62) contrast(.93); transition: transform 1.5s cubic-bezier(.22,1,.36,1); }
+.interlude-image:hover>img { transform: scale(1.025); }
+.interlude-overlay {
+  background: linear-gradient(90deg,rgba(24,39,29,.72),rgba(29,44,34,.34) 48%,rgba(34,48,36,.02)),linear-gradient(0deg,rgba(20,31,24,.27),transparent 55%);
+}
+.interlude-copy h2 { line-height: .9; letter-spacing: -.055em; }
+.interlude-copy>p:not(.section-overline) { line-height: 2; }
+
+/* Spa-day cards and ritual list */
+.packages-section {
+  position: relative;
+  z-index: 2;
+  margin-top: -48px;
+  padding-top: 145px;
+  border-radius: clamp(42px,7vw,88px) clamp(42px,7vw,88px) 0 0;
+}
+.packages-heading h2 { font-size: clamp(68px,7.6vw,108px); }
+.package-grid { gap: 24px; }
+.package-card,.package-sage,.package-clay {
+  overflow: hidden;
+  border: 1px solid rgba(50,65,52,.07);
+  border-radius: 34px 34px 34px 8px;
+  box-shadow: 0 16px 42px rgba(45,58,45,.06);
+  transition: transform .8s cubic-bezier(.22,1,.36,1), box-shadow .8s cubic-bezier(.22,1,.36,1);
+}
+.package-card:hover { transform: translateY(-7px); box-shadow: 0 26px 54px rgba(45,58,45,.11); }
+.package-image { height: clamp(210px,23vw,310px); }
+.package-image img { filter: saturate(.72) contrast(.94); }
+.package-image>span { border-radius: 50%; }
+.package-info { padding: 25px 25px 30px; }
+.package-info h3 { line-height: 1.06; }
+.package-info p { line-height: 1.95; }
+.package-info button { border-bottom: 0; }
+.package-info button svg { transition: transform .55s cubic-bezier(.22,1,.36,1); }
+.package-info button:hover svg { transform: translate(4px,-3px); }
+.ritual-section {
+  position: relative;
+  z-index: 1;
+  padding-top: 132px;
+  padding-bottom: 150px;
+  border-radius: clamp(42px,7vw,88px) clamp(42px,7vw,88px) 0 0;
+}
+.ritual-list { display: grid; gap: 13px; border: 0; }
+.ritual-step {
+  min-height: 130px;
+  padding: 27px 92px 27px 29px;
+  border: 1px solid rgba(41,53,44,.08);
+  border-radius: 28px 28px 28px 7px;
+  background: rgba(249,248,239,.38);
+  transition: transform .65s cubic-bezier(.22,1,.36,1), background .65s ease;
+}
+.ritual-step:hover { transform: translateX(6px); background: rgba(249,248,239,.68); }
+.ritual-symbol { right: 27px; }
+
+/* Warm, rounded review and booking surfaces */
+.love-section {
+  position: relative;
+  z-index: 2;
+  margin-top: -42px;
+  padding-top: 160px;
+  border-radius: clamp(42px,7vw,88px) clamp(42px,7vw,88px) 0 0;
+}
+.review-panel { border-radius: 34px 34px 34px 8px; box-shadow: 0 24px 60px rgba(0,0,0,.1); }
+.review-panel blockquote { line-height: 1.14; }
+.review-controls button { border-radius: 50%; }
+.booking-section { padding-top: 145px; padding-bottom: 160px; }
+.booking-heading h2 { font-size: clamp(66px,7.4vw,104px); }
+.booking-form {
+  border: 1px solid rgba(41,53,44,.09);
+  border-radius: 34px 34px 34px 8px;
+  box-shadow: 0 24px 64px rgba(45,58,45,.08);
+}
+.booking-form input:not([type="radio"]):not([type="checkbox"]),.booking-form select,.booking-form textarea {
+  border: 1px solid rgba(41,53,44,.12);
+  border-radius: 15px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,.33);
+  transition: border-color .35s ease, background .35s ease, box-shadow .35s ease;
+}
+.booking-form input:focus,.booking-form select:focus,.booking-form textarea:focus {
+  border-color: rgba(104,120,92,.7);
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 0 0 4px rgba(104,120,92,.08);
+}
+.payment-choice,.payment-summary { border-radius: 18px; }
+.payment-choice { padding: 16px; transition: border-color .35s ease, background .35s ease, transform .35s ease; }
+.payment-choice:hover { transform: translateY(-2px); }
+.booking-submit { border-radius: 999px; }
+.booking-status-panel { border-radius: 20px 20px 20px 5px; }
+.form-error { border-radius: 14px; }
+.site-footer {
+  position: relative;
+  z-index: 3;
+  margin-top: -44px;
+  padding-top: 115px;
+  border-radius: clamp(42px,7vw,88px) clamp(42px,7vw,88px) 0 0;
+}
+.footer-logo { font-size: 60px; }
+.footer-links a { transition: transform .45s cubic-bezier(.22,1,.36,1), color .3s ease; }
+.footer-links a:hover { transform: translateX(4px); }
+
+/* Slower movement with a soft, organic feel */
+[data-reveal] {
+  transform: translate3d(0,34px,0) scale(.99);
+  transition: opacity 1.15s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms), transform 1.15s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms);
+}
+[data-reveal].is-visible { transform: translate3d(0,0,0) scale(1); }
+.bird-flight path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bird-wing 2.8s ease-in-out infinite;
+}
+.bird-flight path:nth-child(2) { animation-delay: .28s; }
+.bird-flight path:nth-child(3) { animation-delay: .56s; }
+@keyframes bird-wing {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(.76); }
+}
+.hero-detail-card { animation-duration: 10s; }
+.service-image img,.package-image img { transition-duration: 1.05s; }
+.button,.nav-book-link,.theme-toggle { transition-timing-function: cubic-bezier(.22,1,.36,1); }
+
+/* Night mode keeps the same soft surfaces */
+.theme-dark .main-nav {
+  border-color: rgba(232,233,220,.1);
+  background: rgba(24,39,30,.54);
+}
+.theme-dark .main-nav>a:not(.nav-book-link):hover { color: #edf0e5; background: rgba(189,199,170,.12); }
+.theme-dark .nav-book-link { color: #1d2a22!important; background: #bdc7aa; }
+.theme-dark .nav-book-link:hover { color: #fff!important; background: #a66d56; }
+.theme-dark .hero-landscape-wash {
+  background: linear-gradient(90deg,var(--paper) 0%,rgba(26,36,30,.78) 18%,rgba(26,36,30,.13) 62%,rgba(10,20,13,.24) 100%),linear-gradient(0deg,rgba(8,18,12,.28),transparent 45%);
+}
+.theme-dark .intro-section,.theme-dark .packages-section { box-shadow: 0 -18px 55px rgba(0,0,0,.08); }
+.theme-dark .treatments-section,.theme-dark .ritual-section { background-color: #2a382e; }
+.theme-dark .service-image,.theme-dark .package-card { box-shadow: 0 16px 36px rgba(0,0,0,.18); }
+.theme-dark .package-card,.theme-dark .package-sage,.theme-dark .package-clay { border-color: rgba(232,233,220,.08); }
+.theme-dark .ritual-step { border-color: rgba(232,233,220,.08); background: rgba(15,29,20,.2); }
+.theme-dark .ritual-step:hover { background: rgba(15,29,20,.4); }
+.theme-dark .booking-form { border-color: rgba(232,233,220,.1); }
+.theme-dark .booking-form input:not([type="radio"]):not([type="checkbox"]),.theme-dark .booking-form select,.theme-dark .booking-form textarea {
+  color: #e8e9dc;
+  border-color: rgba(232,233,220,.14);
+  background: rgba(255,255,255,.035);
+}
+.theme-dark .booking-form input:focus,.theme-dark .booking-form select:focus,.theme-dark .booking-form textarea:focus {
+  border-color: rgba(189,199,170,.65);
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 0 0 4px rgba(189,199,170,.07);
+}
+.theme-dark .payment-choice,.theme-dark .payment-summary { border-radius: 18px; }
+.theme-dark .review-panel,.theme-dark .booking-form { box-shadow: 0 24px 64px rgba(0,0,0,.2); }
+.theme-dark .site-footer { box-shadow: 0 -20px 54px rgba(0,0,0,.12); }
+
+@media (max-width: 1050px) {
+  .main-nav { padding: 6px; gap: 3px; }
+  .main-nav>a:not(.nav-book-link) { padding-inline: 10px; }
+  .hero-landscape { left: 41%; }
+}
+@media (max-width: 760px) {
+  .main-nav { padding: 9px 22px 22px; border: 0; border-radius: 0 0 28px 28px; }
+  .main-nav>a:not(.nav-book-link) { border-radius: 14px; }
+  .main-nav .nav-book-link { border-radius: 999px; }
+  .hero-section { padding-top: 67px; }
+  .hero-landscape { left: 0; border-radius: 46% 0 0 0 / 20% 0 0 0; }
+  .hero-image-frame { border-radius: 50% 50% 43% 43% / 34% 34% 25% 25%; }
+  .hero-detail-card { border-radius: 23px 23px 23px 6px; }
+  .intro-section { margin-top: -28px; border-radius: 42px 42px 0 0; }
+  .treatments-section,.packages-section,.ritual-section,.love-section,.site-footer { border-radius: 42px 42px 0 0; }
+  .treatments-section { margin-top: -28px; padding-top: 104px; }
+  .interlude-section { padding: 14px; }
+  .interlude-image { min-height: 570px; border-radius: 42px 12px 42px 12px; }
+  .packages-section { margin-top: -30px; padding-top: 108px; }
+  .ritual-step { padding: 22px 55px 23px 19px; border-radius: 22px 22px 22px 6px; }
+  .love-section { margin-top: -25px; padding-top: 115px; }
+  .booking-form { border-radius: 25px 25px 25px 6px; }
+  .site-footer { margin-top: -28px; padding-top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bird-flight path { animation: none; }
+  .service-card,.package-card,.ritual-step,.footer-links a { transition: none; }
+}
