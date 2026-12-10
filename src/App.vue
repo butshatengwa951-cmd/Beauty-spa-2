@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { ArrowUpRight, Check, ChevronDown, Flame, Instagram, Menu, Moon, Plus, Sprout, Sun, Waves, Wind, X } from 'lucide-vue-next'
+import { ArrowUpRight, Check, ChevronDown, Instagram, Menu, Moon, Plus, Sun, X } from 'lucide-vue-next'
 
 type Treatment = {
   id: string
