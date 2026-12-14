@@ -201,3 +201,51 @@ button{color:inherit}
 @media(max-width:700px){.section-wrap{width:88%}.site-header{height:78px;padding:0 6%}.brand-symbol{font-size:29px}.brand-name{font-size:26px}.menu-toggle{display:block;z-index:12}.main-nav{position:absolute;top:78px;left:0;right:0;display:none;align-items:stretch;flex-direction:column;gap:0;padding:12px 7% 22px;background:rgba(12,23,27,.97);border-bottom:1px solid var(--line)}.main-nav.nav-open{display:flex}.main-nav>a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.09)}.nav-book{margin-top:12px;justify-content:space-between;padding:13px 15px!important}.hero{min-height:740px;height:92svh;max-height:900px}.hero-copy{margin-top:45px}.hero h1{font-size:clamp(67px,14vw,100px)}.hero-copy>p:not(.eyebrow){font-size:11px;line-height:1.7}.hero-side-note{display:none}.scroll-cue{left:6%;bottom:62px}.hero-bottom-rule{left:6%;right:6%}.intro-section{grid-template-columns:1fr;gap:55px;padding-top:95px;padding-bottom:100px}.intro-image-wrap{width:83%;height:430px;margin-left:10%}.intro-copy{padding:15px 0 0 5%}.script-ghost{font-size:67px}.intro-copy h2,.interlude h2{font-size:65px}.interlude{min-height:750px;align-items:end;justify-content:center;padding:50px 7% 80px}.interlude-image{width:100%;height:100%}.interlude-image:after{background:linear-gradient(0deg,#0b151a 0%,rgba(11,21,26,.82) 38%,rgba(11,21,26,.08) 100%)}.interlude-copy{width:100%;padding:260px 0 0}.interlude-copy .script-ghost{top:220px}.rituals-section{padding:95px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:18px;margin-bottom:35px}.section-heading h2{font-size:70px}.section-heading>p{max-width:450px}.filter-row{gap:18px;overflow-x:auto}.filter-row button{white-space:nowrap}.ritual-grid{grid-template-columns:1fr;gap:40px}.ritual-image{height:clamp(300px,88vw,440px)}.ritual-title h3{font-size:27px}.experience-section{min-height:620px}.experience-content h2{font-size:76px}.experience-content .script-ghost{font-size:82px}.packages-section{padding-top:95px;padding-bottom:95px}.package-grid{grid-template-columns:1fr;gap:42px}.package-photo{height:clamp(270px,80vw,420px)}.package-info>p{min-height:0}.promise-section{padding:90px 20px}.promise-section h2{font-size:57px}.guest-section{grid-template-columns:1fr;gap:38px;padding-top:95px;padding-bottom:100px}.guest-heading h2{font-size:66px}.guest-quote blockquote{font-size:32px}.booking-section{grid-template-columns:1fr}.booking-image{min-height:420px}.booking-image>div{background:linear-gradient(0deg,rgba(7,15,18,.55),transparent 70%)}.booking-content{padding:90px 7% 100px}.booking-content .script-ghost{left:7%;top:55px}.booking-content h2{font-size:68px}.footer-main{grid-template-columns:1fr 1fr;gap:42px 20px;padding-top:75px;padding-bottom:55px}.footer-note{grid-column:1/-1;grid-row:2}.footer-links{grid-column:2;grid-row:1}.footer-bottom{padding-inline:6%;flex-wrap:wrap}.footer-bottom span:nth-child(2){display:none}}
 @media(max-width:420px){.hero h1{font-size:65px}.hero-copy .eyebrow{font-size:7px;letter-spacing:.14em}.intro-image-wrap{height:360px}.intro-copy h2,.interlude h2{font-size:59px}.form-row{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr}.footer-note,.footer-links{grid-column:auto;grid-row:auto}.booking-content{padding-inline:6%}.payment-options{grid-template-columns:1fr}.footer-bottom{font-size:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}[data-reveal]{opacity:1;transform:none}}
+
+
+/* RESPONSIVE POLISH — small-screen readability, touch targets and overflow */
+html, body { max-width: 100%; overflow-x: clip; }
+.site-shell { min-width: 0; }
+.site-shell img { max-width: 100%; }
+.site-shell button, .site-shell a { touch-action: manipulation; }
+.site-shell :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+@media(max-width:700px) {
+  .site-header { min-height: 78px; }
+  .menu-toggle { width: 44px; height: 44px; display: grid; place-items: center; }
+  .main-nav {
+    z-index: 15;
+    max-height: calc(100vh - 78px);
+    max-height: calc(100dvh - 78px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .main-nav > a { display: flex; align-items: center; min-height: 46px; font-size: 14px; }
+  .nav-book { min-height: 48px; }
+  .filter-row { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-row button { min-height: 42px; }
+  .ritual-card, .package-card, .booking-content, .booking-form { min-width: 0; }
+  .booking-form input:not([type=radio]):not([type=checkbox]),
+  .booking-form select, .booking-form textarea {
+    min-height: 48px;
+    font-size: 16px;
+  }
+  .booking-form textarea { min-height: 104px; }
+  .privacy-check { min-height: 44px; align-items: flex-start; line-height: 1.5; }
+  .submit-button { width: 100%; min-height: 50px; justify-content: center; }
+  .footer-bottom { font-size: 8px; line-height: 1.6; gap: 12px 16px; }
+}
+
+@media(max-width:420px) {
+  .hero h1 { font-size: clamp(58px, 17vw, 65px); }
+  .hero-copy .eyebrow { font-size: 8px; }
+  .section-heading h2 { font-size: clamp(52px, 15vw, 64px); }
+  .experience-content h2 { font-size: clamp(58px, 18vw, 76px); }
+  .promise-section h2 { font-size: clamp(46px, 14vw, 57px); }
+  .guest-heading h2 { font-size: clamp(52px, 16vw, 66px); }
+  .booking-content { padding-inline: 18px; }
+  .booking-content h2 { font-size: clamp(52px, 16vw, 62px); }
+  .booking-image { min-height: 320px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; font-size: 8px; }
+}
